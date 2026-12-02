@@ -1,7 +1,7 @@
 /**
  * 24/7 Cloudflare Worker Cron Trigger for Fitrah Shield Discord Content Sync.
  *
- * Fires on exact schedules (05:05, 12:05, 20:05 ICT) and triggers GitHub Actions
+ * Fires on exact schedules (06:30, 12:30, 18:30, 23:30 ICT) and triggers GitHub Actions
  * workflow_dispatch so the sync runs reliably even when the user's PC is powered off.
  */
 
@@ -69,7 +69,7 @@ export default {
       return Response.json({
         ok: true,
         worker: 'fitrah-discord-cron',
-        schedulesICT: ['05:05', '12:05', '20:05'],
+        schedulesICT: ['06:30', '12:30', '18:30', '23:30'],
         workflow: env.GITHUB_WORKFLOW_FILE || 'discord-schedule-sync.yml',
       });
     }

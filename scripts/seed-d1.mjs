@@ -2,6 +2,22 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
+// Load .env.local
+const envPath = path.join(process.cwd(), '.env.local');
+if (fs.existsSync(envPath)) {
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx !== -1) {
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+      if (!process.env[key]) process.env[key] = val;
+    }
+  }
+}
+
 const members = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'members.json'), 'utf8'));
 const products = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'store_products.json'), 'utf8'));
 

@@ -46,3 +46,8 @@ Assets/**/*_old.md
 public/audio/**/*.mp3
 *.gdoc
 Assets/**/*.zip
+
+# Local cron logs and state
+/logs/
+/data/co-admin-cron-state.json
+/data/.co-admin-cron.lock

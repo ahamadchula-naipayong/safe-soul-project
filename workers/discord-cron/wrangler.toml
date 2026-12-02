@@ -5,11 +5,12 @@ compatibility_date = "2025-02-01"
 workers_dev = true
 
 [triggers]
-# Runs 3x daily in ICT (UTC+7):
-# 05:05 ICT (22:05 UTC) - catches 05:00 ICT Deep Ocean chapter releases + overnight news
-# 12:05 ICT (05:05 UTC) - midday news sync
-# 20:05 ICT (13:05 UTC) - evening news sync
-crons = ["5 22 * * *", "5 5 * * *", "5 13 * * *"]
+# Runs 4x daily in ICT (UTC+7), staggered +30m after local Co-Admin R2/D1/Pages sync:
+# 06:30 ICT (23:30 UTC) - catches 05:00 ICT Deep Ocean chapter releases + overnight news
+# 12:30 ICT (05:30 UTC) - midday sync
+# 18:30 ICT (11:30 UTC) - evening sync
+# 23:30 ICT (16:30 UTC) - late-night catch-up sync
+crons = ["30 23 * * *", "30 5 * * *", "30 11 * * *", "30 16 * * *"]
 
 [vars]
 GITHUB_OWNER = "ahamadchula-naipayong"
